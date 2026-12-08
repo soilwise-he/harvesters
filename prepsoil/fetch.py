@@ -25,7 +25,7 @@ if 'document' in harvesttypes:
     headers = {'Accept': 'application/json', "User-Agent": "Soilwise Harvest v0.1"}
     records = []
     try:
-        resp = requests.get(f"{url}",headers=headers)
+        resp = requests.get(url,headers=headers)
         records = resp.json()
     except requests.exceptions.RequestException as e:  # This is the correct syntax
         proceed = False
@@ -33,6 +33,7 @@ if 'document' in harvesttypes:
     
     if proceed: 
         count=len(records)
+        print('run',len(records))
         for r in records: 
             hashcode = hashlib.md5(json.dumps(r).encode("utf-8")).hexdigest() # get unique hash for html 
             dcmapping = {
@@ -60,3 +61,4 @@ if 'document' in harvesttypes:
                             source=label,
                             itemtype=r2.get('type','document')[:50]) # insert into db
 
+    print('Done')

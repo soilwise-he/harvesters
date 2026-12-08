@@ -1,5 +1,6 @@
 # various metadata utils
-import hashlib,json,re
+import hashlib,json,re, requests
+from requests.exceptions import HTTPError
 
 def to_schema_org(r, mapping=None):
     if mapping is None:
@@ -133,3 +134,47 @@ def pid_type(id1, resolve=False):
         return 'uri'
     else:
         return 'uuid'
+
+OAurl = 'https://api.openaire.eu/graph/v3/research-products'
+
+def md_from_doi(identifier):
+    # fetch md for a doi, first openaire, then 
+    err2 = None
+    hasFound = None
+    headers = { 
+        "User-Agent": "Soilwise Harvest v0.1", 
+        "Accept": "application/json" }
+    url = OAurl+'?pid='+identifier  # in openaire v4 this will change
+    jsonResponse = None
+    try:
+        response = requests.get(url)
+        response.raise_for_status()
+        jsonResponse = response.json()
+    except HTTPError as http_err:
+        print(f'HTTP error occurred: {http_err}')
+    except Exception as err:
+        print(f'Other error occurred: {err}')
+    if jsonResponse:
+        matches = jsonResponse.get('results',[])
+        header = jsonResponse.get('header',{})
+        numFound = header.get('numFound',0)
+        if numFound > 0:
+            for m in matches:
+                hasFound = m
+                break
+        
+    if not hasFound:
+        print('Try doi registry for',identifier)
+        headers['Accept'] = 'application/citeproc+json'    
+        uri2 = "https://dx.doi.org/" + identifier  
+
+        try:
+            response = requests.get(uri2, headers=headers, timeout=3)
+            response.raise_for_status()
+            hasFound = response.json()
+        except HTTPError as http_err:
+            err2 = str(http_err)
+        except Exception as err:
+            err2 = str(err)
+    
+    return hasFound

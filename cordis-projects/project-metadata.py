@@ -15,6 +15,8 @@ SOURCE = "CORDIS"
 
 print('This harvester selects relevant projects from the harvest.projects table and fetches additional metadata about these projects from the cordis platform')
 
+print('CORDIS SPAQRL endpoint requires keycloak login, currently not available')
+
 # -------------------------------------------------
 # Fetch project identifiers in batches
 # -------------------------------------------------
@@ -238,15 +240,16 @@ def store_documents(projects):
 # -------------------------------------------------
 if __name__ == "__main__":
     # add source, if it does not exist yet
-    hasSource(SOURCE)
+    # hasSource(SOURCE)
+ 
+    # project_ids = fetch_project_ids()
 
-    project_ids = fetch_project_ids()
+    # for batch in batched(project_ids, BATCH_SIZE):
+        # offline needs update approach
+        # query = build_sparql_query(batch)
+        # rows = run_sparql(query)
+        # projects = build_projects(rows)
+        # store_documents(projects)
+        # print(f"Processed batch: {batch}")
 
-    for batch in batched(project_ids, BATCH_SIZE):
-        query = build_sparql_query(batch)
-        rows = run_sparql(query)
-        projects = build_projects(rows)
-        store_documents(projects)
-        print(f"Processed batch: {batch}")
-
-    print("ETL completed successfully.")
+    print("ETL completed unsuccessfully.")

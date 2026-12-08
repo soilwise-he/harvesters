@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 import sys,time,hashlib,os,json,re
 sys.path.append('utils')
 from database import insQry, dbQuery, hasSource, dbInit
-from utils import doi_from_url, pid_type
+from utils import doi_from_url, pid_typem wrap_refs_as_inst
 # Load environment variables from .env file
 load_dotenv()
 
@@ -97,6 +97,9 @@ with dbconn.cursor() as cur:
 
                 if pid:
                     ruri = str(pid)
+                    signposting = wrap_refs_as_inst(doi_from_url(pid))
+                    if signposting:
+                        m.setdefault('instances',[]).append(signposting)
                     hashcode = hashlib.md5(json.dumps(m).encode("utf-8")).hexdigest() # get unique hash for json
                     values = { 'identifier': doi_from_url(pid),
                                 'identifiertype': pid_type(doi_from_url(pid)),

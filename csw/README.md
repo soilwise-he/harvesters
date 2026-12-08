@@ -49,6 +49,9 @@ for INSPIRE Soil theme
 HARVEST_FILTER=[{"th_httpinspireeceuropaeutheme-theme.link":"http://inspire.ec.europa.eu/theme/so"}] 
 ```
 
+## Bonares CSW
+
+The CSW server at Bonares throws this warning: "CSW Server did not supply a nextRecord value (it is optional)".
 
 
 

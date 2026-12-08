@@ -78,8 +78,8 @@ for tbl in soup.find_all("table", {"class": "ecl-table"}):
 # <a href="https://cordis.europa.eu/project/id/101219087">
 # CORDIS</a>)</td>
             for lnk in lnks.find_all("a"):
-                if lnk.previousSibling.text.strip() not in ['',',']:
-                    t = lnk.previousSibling
+                if lnk.previous_sibling.text.strip() not in ['',',']:
+                    t = lnk.previous_sibling
                     lks[t.replace('(','').replace(')','').replace(',','').strip()] = {}
                 lks[t.replace('(','').replace(')','').replace(',','').strip()][lnk.text] = lnk.get('href') 
 
