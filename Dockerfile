@@ -1,4 +1,4 @@
-FROM python:3.12.13-bookworm
+FROM python:3.12-trixie
 LABEL maintainer="genuchten@yahoo.com"
 
 ENV VENV=/opt/venv
@@ -15,12 +15,12 @@ RUN python3 -m venv $VENV
 
 # initially copy only the requirements files
 COPY cordis-projects ./cordis-projects
-COPY CSVW ./CSVW
 COPY csw ./csw
 COPY data.europa.eu ./data.europa.eu
 COPY doi-completer ./doi-completer
 COPY impact4soil ./impact4soil
 COPY newsfeeds ./newsfeeds
+COPY openaire ./openaire
 COPY prepsoil ./prepsoil
 COPY utils ./utils
 
@@ -30,5 +30,4 @@ RUN pip install -U pip && \
     python3 -m pip install -r data.europa.eu/requirements.txt && \
     python3 -m pip install -r doi-completer/requirements.txt && \
     python3 -m pip install -r newsfeeds/requirements.txt && \
-    python3 -m pip install -r prepsoil/requirements.txt && \ 
-    python3 -m pip install -r CSVW/requirements.txt 
+    python3 -m pip install -r prepsoil/requirements.txt 

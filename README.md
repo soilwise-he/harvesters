@@ -66,23 +66,24 @@ docker run --env-file csw/.env soilwise/harvesters python csw/metadata.py
 The following harvesters are configured:
 
 Generic repositories
-- [inspire](#)
-- [Bonares repository](#)
-- [data.europa.eu](#)
-- [OpenAire](#)
-- [EEA](./eea) (including copernicus)
+- [Bonares repository](https://bonares.de) (CSW)
+- [data.europa.eu](./data.europa.eu/)
+- [OpenAire](./openaire/)
+- [EEA](./CI/.eea-csw.yaml) (CSW)
 
 Some project specific repositories (while they are running)
 - [Prepsoil](./prepsoil/) 
-- [Islandr](./CI/islandr)
-- [EJP Soil](./CI/ejpsoil)
-- [Impact4Soil](./CI/impact4soil)
+- [Islandr](./CI/.islandr.yaml) (CSW)
+- [EJP Soil](./CI/.ejpsoil.yaml) (CSW)
+- [Impact4Soil](./impact4soil/)
 
 Alternate harvesters
 - [Projects](./projects) are harvested from ESDAC as well as Soil Mission platform
 - [Newsfeeds](./newsfeeds/) imports newsfeeds from soil mission websites
+- [doi completer/suggester](./doi-completer/), harvests from openaire and datacite, for all doi's discovered or suggested on the system
 
 ---
+
 ## Soilwise-he project
 This work has been initiated as part of the [Soilwise-he](https://soilwise-he.eu) project. The project receives
 funding from the European Union’s HORIZON Innovation Actions 2022 under grant agreement No.
